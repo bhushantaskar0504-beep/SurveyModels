@@ -1,0 +1,42 @@
+﻿@model Survey.Models.Question
+@using Survey.Models
+
+<form asp-action="Create" method="post">
+
+    <input type="hidden" asp-for="SectionId" />
+
+    <div class="mb-3">
+        <label asp-for="QuestionText"></label>
+        <input asp-for="QuestionText" class="form-control" />
+        <span asp-validation-for="QuestionText" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="QuestionType"></label>
+        <select asp-for="QuestionType"
+                asp-items="Html.GetEnumSelectList<QuestionType>()"
+                class="form-select">
+            <option value="">-- Select Question Type --</option>
+        </select>
+        <span asp-validation-for="QuestionType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DisplayOrder"></label>
+        <input asp-for="DisplayOrder" class="form-control" />
+        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsMandatory" class="form-check-input" />
+        <label asp-for="IsMandatory" class="form-check-label">
+            Mandatory Question
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

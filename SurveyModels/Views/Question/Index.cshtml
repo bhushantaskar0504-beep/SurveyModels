@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Survey.Models.Question>
+
+<h2>Questions</h2>
+
+<a asp-action="Create">Create Question</a>
+
+<ul>
+@foreach (var q in Model)
+{
+    <li>
+        @q.QuestionText |
+        <a asp-controller="Options"
+           asp-action="Index"
+           asp-route-questionId="@q.QuestionId">
+           Options
+        </a> |
+        <a asp-action="Edit" asp-route-id="@q.QuestionId">Edit</a> |
+        <a asp-action="Delete" asp-route-id="@q.QuestionId">Delete</a>
+    </li>
+}
+</ul>

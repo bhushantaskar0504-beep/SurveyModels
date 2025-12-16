@@ -1,0 +1,16 @@
+﻿@model IEnumerable<Survey.Models.Option>
+
+<h2>Options</h2>
+
+<a asp-action="Create">Create Option</a>
+
+<ul>
+    @foreach (var o in Model)
+    {
+        <li>
+            @o.OptionText |
+            <a asp-action="Edit" asp-route-id="@o.OptionId">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@o.OptionId">Delete</a>
+        </li>
+    }
+</ul>

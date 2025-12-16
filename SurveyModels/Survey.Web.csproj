@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- FIX for duplicate AssemblyProductAttribute -->
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Survey.BAL\Survey.BAL.csproj" />
+		<ProjectReference Include="..\Survey.DATA\Survey.DATA.csproj" />
+	</ItemGroup>
+
+</Project>

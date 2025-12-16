@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Survey.Models.Section>
+
+<h2>Sections</h2>
+
+<a asp-action="Create"
+   asp-route-surveyId="@ViewBag.SurveyId"
+   class="btn btn-primary mb-2">
+    + Create Section
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Order</th>
+            <th>Single Page</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Title</td>
+                <td>@s.DisplayOrder</td>
+                <td>@s.IsSinglePage</td>
+                <td>
+                    <a asp-controller="Question"
+                       asp-action="Index"
+                       asp-route-sectionId="@s.SectionId"
+                       class="btn btn-info btn-sm">
+                        Questions
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@s.SectionId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@s.SectionId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

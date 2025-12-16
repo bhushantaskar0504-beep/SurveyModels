@@ -1,0 +1,9 @@
+﻿@model Survey.Models.Option
+
+<h2>Delete Option</h2>
+
+<form method="post">
+    <input type="hidden" name="optionId" value="@Model.OptionId" />
+    <input type="hidden" name="questionId" value="@Model.QuestionId" />
+    <button type="submit">Delete</button>
+</form>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Survey.Models.Surveys>
+
+<h2>Surveys</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-2">+ Create Survey</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Survey Id</th>
+            <th>Title</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.SurveyId</td>
+                <td>@s.Title</td>
+                <td>
+                    <!-- START SURVEY (Employee) -->
+                    <a asp-controller="SurveyAttempt"
+                       asp-action="Start"
+                       asp-route-surveyId="@s.SurveyId"
+                       class="btn btn-success btn-sm">
+                        Start Survey
+                    </a>
+
+                    <!-- CONFIGURE SECTIONS (Admin) -->
+                    <a asp-controller="Sections"
+                       asp-action="Index"
+                       asp-route-surveyId="@s.SurveyId"
+                       class="btn btn-secondary btn-sm">
+                        Sections
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@s.SurveyId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@s.SurveyId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

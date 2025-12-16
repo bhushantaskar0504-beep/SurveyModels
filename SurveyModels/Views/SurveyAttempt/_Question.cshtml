@@ -1,0 +1,60 @@
+﻿@model Survey.Models.Question
+@using Survey.Models
+
+<div class="mb-4">
+    <label class="fw-bold">
+        @Model.QuestionText
+        @if (Model.IsMandatory)
+        {
+            <span class="text-danger">*</span>
+        }
+    </label>
+
+    @switch (Model.QuestionType)
+    {
+        case QuestionType.SingleSelect:
+            foreach (var opt in Model.Options)
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="radio"
+                           name="Answers[@Model.QuestionId]"
+                           value="@opt.OptionText" />
+                    <label class="form-check-label">@opt.OptionText</label>
+                </div>
+            }
+            break;
+
+        case QuestionType.MultiSelect:
+            foreach (var opt in Model.Options)
+            {
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="Answers[@Model.QuestionId]"
+                           value="@opt.OptionText" />
+                    <label class="form-check-label">@opt.OptionText</label>
+                </div>
+            }
+            break;
+
+        case QuestionType.LongAnswer:
+            <textarea class="form-control"
+              name="Answers[@Model.QuestionId]"
+              rows="3"></textarea>
+            break;
+
+        case QuestionType.StarRating:
+            <div class="d-flex gap-2">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <label>
+                        <input type="radio"
+                               name="Answers[@Model.QuestionId]"
+                               value="@i" /> ⭐
+                    </label>
+                }
+            </div>
+            break;
+    }
+</div>

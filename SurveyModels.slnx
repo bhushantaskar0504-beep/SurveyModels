@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Survey.BAL/Survey.BAL.csproj" />
+  <Project Path="Survey.DATA/Survey.DATA.csproj" />
+  <Project Path="Survey.Models/Survey.Models.csproj" />
+  <Project Path="SurveyModels/Survey.Web.csproj" />
+</Solution>

@@ -1,0 +1,21 @@
+﻿@model Survey.Models.Surveys
+
+@{
+    ViewData["Title"] = "Survey Details";
+}
+
+<h2>Survey Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Survey ID</th>
+        <td>@Model.SurveyId</td>
+    </tr>
+    <tr>
+        <th>Title</th>
+        <td>@Model.Title</td>
+    </tr>
+</table>
+
+<a asp-action="Edit" asp-route-id="@Model.SurveyId" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

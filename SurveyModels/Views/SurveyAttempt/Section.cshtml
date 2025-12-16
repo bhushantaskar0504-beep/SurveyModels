@@ -1,0 +1,50 @@
+﻿@model Survey.Web.Models.SurveyAttemptViewModel
+
+<h3>@Model.Section.Title</h3>
+<p>@Model.Section.Description</p>
+
+<div class="progress mb-3">
+    <div class="progress-bar" role="progressbar"
+         style="width:@Model.ProgressPercentage%">
+        @Model.ProgressPercentage %
+    </div>
+</div>
+
+<form asp-action="Submit" method="post">
+
+    <input type="hidden" asp-for="SurveyId" />
+    <input type="hidden" asp-for="SectionId" />
+    <input type="hidden" asp-for="CurrentQuestionIndex" />
+
+    @if (Model.Section.IsSinglePage)
+    {
+        foreach (var q in Model.Questions)
+        {
+            @Html.Partial("_Question", q)
+        }
+    }
+    else
+    {
+        var q = Model.Questions[Model.CurrentQuestionIndex];
+        @Html.Partial("_Question", q)
+    }
+
+    <div class="mt-3">
+        @if (!Model.Section.IsSinglePage && Model.CurrentQuestionIndex > 0)
+        {
+            <button type="submit"
+                    name="actionType"
+                    value="Previous"
+                    class="btn btn-secondary">
+                Previous
+            </button>
+        }
+
+        <button type="submit"
+                name="actionType"
+                value="Next"
+                class="btn btn-primary">
+            @(Model.Section.IsSinglePage ? "Next Section" : "Next")
+        </button>
+    </div>
+</form>

@@ -1,0 +1,32 @@
+﻿@model Survey.Models.Section
+
+<h2>Edit Section</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="SectionId" />
+    <input type="hidden" asp-for="SurveyId" />
+
+    <div>
+        <label>Title</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <input asp-for="Description" class="form-control" />
+    </div>
+
+    <div>
+        <label>Display Order</label>
+        <input asp-for="DisplayOrder" type="number" class="form-control" />
+    </div>
+
+    <div>
+        <label>
+            <input type="checkbox" asp-for="IsSinglePage" />
+            Is Single Page
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Update</button>
+</form>

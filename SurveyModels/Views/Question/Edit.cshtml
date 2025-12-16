@@ -1,0 +1,12 @@
+﻿@model Survey.Models.Question
+
+<h2>Edit Question</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="QuestionId" />
+    <input asp-for="QuestionText" placeholder="Question" />
+    <br />
+    <input type="checkbox" asp-for="IsMandatory" /> Mandatory
+    <br />
+    <button type="submit">Save</button>
+</form>

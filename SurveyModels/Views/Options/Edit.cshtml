@@ -1,0 +1,10 @@
+﻿@model Survey.Models.Option
+
+<h2>Edit Option</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="OptionId" />
+    <input type="hidden" asp-for="QuestionId" />
+    <input asp-for="OptionText" placeholder="Option text" />
+    <button type="submit">Save</button>
+</form>
